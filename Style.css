@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gloria+Hallelujah&family=Montserrat:wght@900&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    --naranja-principal: #ff8c00;
+    --naranja-brillo: #ffca28;
+    --sombra-glow: rgba(255, 140, 0, 0.6);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: transparent; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.full-screen-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    display: block !important;
+}
+
+#galaxy {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    pointer-events: none;
+    background-color: transparent !important;
+}
+
+.content {
+    position: relative;
+    z-index: 10; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 5px;
+}
+
+.photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #FFD700;
+    margin-bottom: 10px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.photo:hover {
+    transform: scale(1.05);
+}
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase; 
+    letter-spacing: -2px;      
+    color: #ffaa00; 
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+    margin: 5px 0;
+    font-size: 1.8rem;
+}
+
+.message-box {
+    background: rgba(20, 10, 0, 0.85); 
+    border: 3px solid var(--naranja-principal);
+    border-radius: 20px;
+    
+    /* REDUCIMOS EL RELLENO Y EL TAMAÑO */
+    padding: 15px 25px;    /* Menos espacio arriba/abajo para ahorrar sitio */
+    width: 85%;            
+    max-width: 400px;      /* Un poco más estrecha */
+    
+    /* LIMITAMOS LA ALTURA PARA QUE NO EMPUJE AL TÍTULO */
+    max-height: 25vh;      /* Ocupará máximo el 25% de la altura de la pantalla */
+    overflow-y: auto;      
+    
+    margin: 10px auto;     /* Menos margen para que todo suba */
+    border-style: double;
+    backdrop-filter: blur(10px);
+}
+
+/* 2. DISEÑO DE LA BARRA DE DESPLAZAMIENTO (Para Chrome, Safari y Edge) */
+.message-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.message-box::-webkit-scrollbar-thumb {
+    background: var(--naranja-principal);
+    border-radius: 10px;
+}
+
+.message-box::-webkit-scrollbar-thumb:hover {
+    background: #ffaa00;
+}
+
+.message-text {
+    font-size: 1rem;       /* Texto un pelín más pequeño para que quepa más */
+    line-height: 1.5;      /* Espaciado más compacto */
+    padding-right: 10px;
+}
+
+.message-text {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;           
+    font-size: 1.1rem;
+    color: #ffcc80; 
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInMessage {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+    pointer-events: none;
+    z-index: -1; 
+}
+
+/* Estilo base para las fotos flotantes (Más grandes) */
+.float-photo {
+    position: fixed;
+    width: 180px;    /* Subimos el tamaño */
+    height: 180px;   /* Manténlo igual al ancho */
+    object-fit: cover;
+    border: 6px solid white; /* Borde un poco más grueso para que resalte */
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+    z-index: 5;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Ajuste de posiciones para que no choquen con el centro */
+.p1 { top: 8%; left: 3%; transform: rotate(-12deg); }   /* Arriba Izquierda */
+.p2 { bottom: 10%; left: 4%; transform: rotate(8deg); }  /* Abajo Izquierda */
+.p3 { top: 10%; right: 3%; transform: rotate(10deg); }   /* Arriba Derecha */
+.p4 { bottom: 8%; right: 5%; transform: rotate(-10deg); } /* Abajo Derecha */
+
+/* Al pasar el mouse crecen todavía más */
+.float-photo:hover {
+    transform: scale(1.15) rotate(0deg);
+    z-index: 100;
+    border-color: #ffaa00; /* Brillo naranja al tocar */
+}
+
+/* IMPORTANTE: En pantallas pequeñas las bajamos de tamaño para que no tapen todo */
+@media (max-width: 1000px) {
+    .float-photo {
+        width: 110px;
+        height: 110px;
+        border-width: 4px;
+    }
+}
+
+.grid-photo {
+    /* CAMBIO CLAVE: Usamos porcentaje para que no sean "mini" */
+    width: 22%; 
+    max-width: 120px; /* Para que en pantallas gigantes no se vean enormes */
+    aspect-ratio: 1 / 1; /* Siguen siendo cuadraditos perfectos */
+    
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Mantenemos el estilo "chueco" de Tyler */
+.grid-photo:nth-child(1) { transform: rotate(-5deg); }
+.grid-photo:nth-child(2) { transform: rotate(3deg); }
+.grid-photo:nth-child(3) { transform: rotate(-3deg); }
+.grid-photo:nth-child(4) { transform: rotate(5deg); }
+
+/* Al pasar el mouse, crecen para que se vean los detalles */
+.grid-photo:hover {
+    transform: scale(1.3) rotate(0deg) !important;
+    z-index: 50;
+    border-color: #ffaa00;
+}
+
+@media (max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 140, 0, 0.8);
+    border: 2px solid white;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1000; /* Siempre arriba de todo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background: #ff8c00;
+}
+
+/* Animación de pulso cuando la música suena */
+.playing {
+    animation: pulse-orange 2s infinite;
+}
+
+@keyframes pulse-orange {
+    0% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 140, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0); }
+}
